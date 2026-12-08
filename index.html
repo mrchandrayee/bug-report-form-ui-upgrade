@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Basic and premium interactive bug report forms with issue categories, priorities and screenshot upload.">
+<title>Bug Report Form UI Upgrade</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main class="page">
+  <header class="hero"><h1>BUG REPORT FORM<br>UI UPGRADE</h1><p>HTML | CSS | JS</p></header>
+
+  <section class="forms">
+    <div class="form-column">
+      <h2>BASIC BUG REPORT</h2>
+      <form class="report-card basic-card" id="basic-form">
+        <div class="card-heading"><h3>Report a Bug</h3><p>Tell us what went wrong.</p></div>
+        <label class="field">Bug Title<input id="basic-title" required maxlength="100" placeholder="Enter bug title" value="Test"></label>
+        <label class="field">Description<textarea id="basic-description" required maxlength="1000" rows="3" placeholder="Describe what happened...">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</textarea></label>
+        <div class="two-col">
+          <label class="field">Bug Type<select id="basic-type"><option>UI Issue</option><option>Functionality</option><option>Performance</option><option>Other</option></select></label>
+          <label class="field">Priority<select id="basic-priority"><option>Low</option><option selected>Medium</option><option>High</option></select></label>
+        </div>
+        <label class="field">Browser / Device<input id="basic-device" placeholder="e.g. Chrome, Windows 11" value="Chrome"></label>
+        <button class="basic-submit" type="submit">Submit Bug</button>
+        <p class="form-status" id="basic-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+
+    <div class="form-column">
+      <h2>PREMIUM BUG REPORT</h2>
+      <form class="report-card premium-card" id="premium-form">
+        <div class="premium-heading">
+          <div class="bug-icon" aria-hidden="true">✹</div>
+          <div class="card-heading"><h3>Report a Bug</h3><p>Help us improve your experience.</p></div>
+        </div>
+        <label class="field">Bug Title
+          <div class="input-box"><span class="field-icon">◇</span><input id="premium-title" required maxlength="100" placeholder="What went wrong?"></div>
+        </label>
+        <label class="field">Description
+          <div class="input-box textarea-box"><span class="field-icon">▤</span><textarea id="premium-description" required maxlength="1000" rows="3" placeholder="Describe the issue..."></textarea><small id="char-count">0/500</small></div>
+        </label>
+        <fieldset class="choice-group"><legend>Bug Type</legend>
+          <div class="type-options">
+            <button class="type-btn active" type="button" data-type="UI"><span>◉</span> UI</button>
+            <button class="type-btn" type="button" data-type="Function"><span>⚙</span> Function</button>
+            <button class="type-btn" type="button" data-type="Performance"><span>◷</span> Performance</button>
+            <button class="type-btn" type="button" data-type="Other"><span>•••</span> Other</button>
+          </div>
+        </fieldset>
+        <fieldset class="choice-group"><legend>Priority</legend>
+          <div class="priority-options">
+            <button class="priority-btn low selected" type="button" data-priority="Low"><span>●</span> Low</button>
+            <button class="priority-btn medium" type="button" data-priority="Medium"><span>●</span> Medium</button>
+            <button class="priority-btn high" type="button" data-priority="High"><span>♨</span> High</button>
+          </div>
+        </fieldset>
+        <label class="field">Browser / Device
+          <div class="input-box"><span class="field-icon">▣</span><input id="premium-device" placeholder="Chrome, Windows 11"></div>
+        </label>
+        <label class="upload-box" for="screenshot">
+          <span class="upload-icon">⇧</span>
+          <span class="upload-copy"><strong>Attach Screenshot</strong><small id="upload-hint">Click to upload image</small></span>
+          <input id="screenshot" type="file" accept="image/*">
+        </label>
+        <div class="preview" id="preview" hidden><img id="preview-image" alt="Screenshot preview"><span id="preview-name"></span><button id="remove-image" type="button" aria-label="Remove screenshot">×</button></div>
+        <button class="premium-submit" id="premium-submit" type="submit"><span>➤</span> Submit Bug</button>
+        <p class="form-status premium-status" id="premium-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="code-panels" aria-label="HTML CSS and JavaScript code previews">
+    <div class="code-stack">
+      <article class="code-panel"><header><span class="dots"><i></i><i></i><i></i></span><b>HTML</b></header>
+        <pre><code>&lt;form id="premiumForm"&gt;
+  &lt;div class="input-box"&gt;
+    &lt;i class="bi bi-tag"&gt;&lt;/i&gt;
+    &lt;input type="text"
+      placeholder="What went wrong?"&gt;
+  &lt;/div&gt;
+  &lt;div class="bug-types"&gt;
+    &lt;button class="type-btn active"&gt;
+      &lt;i class="bi bi-palette"&gt;&lt;/i&gt; UI
+    &lt;/button&gt;
+    &lt;button class="type-btn"&gt;...&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;button class="premium-submit"
+    id="premiumSubmit"
+    type="button"&gt;Submit Bug&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+      </article>
+      <article class="code-panel js-panel"><header><span class="dots"><i></i><i></i><i></i></span><b>JavaScript</b></header>
+        <pre><code>submitBtn.addEventListener("click", () =&gt; {
+  if (submitBtn.classList.contains("loading")) return;
+  submitBtn.classList.add("loading");
+  setTimeout(() =&gt; {
+    submitBtn.classList.remove("loading");
+    successMessage.classList.add("show");
+  }, 1200);
+});</code></pre>
+      </article>
+    </div>
+    <article class="code-panel css-panel"><header><span class="dots"><i></i><i></i><i></i></span><b>CSS</b></header>
+      <pre><code>.input-box {
+  gap: 9px;
+  padding: 0 11px;
+  border: 1px solid #dfe2ee;
+  transition: .25s ease;
+}
+
+.type-btn {
+  border: 1px solid #e0e3ed;
+  background: #fff;
+  color: #697286;
+  font-size: 11px;
+  padding: 4px 18px;
+}
+
+.type-btn.active {
+  background: linear-gradient(90deg,
+    #5e50e8, #8b65f5);
+}
+
+.premium-submit {
+  background: linear-gradient(90deg,
+    #5e50e8, #8b65f5);
+  color: #fff;
+}</code></pre>
+    </article>
+  </section>
+  <footer>FOLLOW FOR MORE UI INSPIRATION</footer>
+</main>
+<script src="js/app.js"></script>
+</body>
+</html>
